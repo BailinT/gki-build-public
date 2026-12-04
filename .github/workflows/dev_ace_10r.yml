@@ -1,0 +1,319 @@
+name: "dev_ace_10r（公开壳）"
+
+permissions:
+  contents: read
+  actions: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      only_sub_level:
+        description: '只构建指定子版本(留空=全部)'
+        required: false
+        type: string
+        default: ''
+      enable_hwid:
+        description: '启用 HWID 白名单校验（勾选=校验版，不勾=通用版）'
+        required: false
+        type: boolean
+        default: false
+      ksu_type:
+        description: "KernelSU分支"
+        required: true
+        type: choice
+        default: "bakasu"
+        options: ["bakasu", "sukisu", "ksunext", "ksu", "none"]
+      susfs_enable:
+        description: "开启 SUSFS"
+        required: false
+        type: boolean
+        default: true
+      kpm_enable:
+        description: "开启 KPM"
+        required: false
+        type: boolean
+        default: true
+      lz4_enable:
+        description: "lz4+zstd 补丁"
+        required: false
+        type: boolean
+        default: true
+      lz4kd_enable:
+        description: "LZ4KD 补丁"
+        required: false
+        type: boolean
+        default: false
+      bbr_enable:
+        description: "BBR 算法"
+        required: false
+        type: string
+        default: "false"
+      droidspaces_enable:
+        description: "Droidspaces"
+        required: false
+        type: string
+        default: "false"
+      better_net:
+        description: "网络增强"
+        required: false
+        type: boolean
+        default: false
+      adios_enable:
+        description: "ADIOS IO 调度器"
+        required: false
+        type: boolean
+        default: false
+      rekernel_enable:
+        description: "Re-Kernel"
+        required: false
+        type: boolean
+        default: false
+      baseband_guard:
+        description: "基带保护"
+        required: false
+        type: boolean
+        default: false
+      ccache_update:
+        description: "更新 ccache"
+        required: false
+        type: boolean
+        default: true
+      ccache_debug:
+        description: "ccache 调试日志"
+        required: false
+        type: boolean
+        default: false
+      kernel_suffix:
+        description: "自定义内核后缀"
+        required: false
+        type: string
+        default: ''
+      auto_release:
+        description: "发布 Release"
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  v66:
+    if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '66' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出引擎仓（私有）
+        uses: actions/checkout@v4
+        with:
+          repository: BailinT/gki-build-engine
+          ssh-key: ${{ secrets.ENGINE_KEY }}
+          path: .engine
+          persist-credentials: false
+
+      - name: 构建 fastbuild_5.10.66
+        uses: ./.engine/actions/fastbuild_5.10.66
+        with:
+          enable_hwid: ${{ inputs.enable_hwid }}
+          ksu_type: ${{ inputs.ksu_type }}
+          susfs_enable: ${{ inputs.susfs_enable }}
+          kpm_enable: ${{ inputs.kpm_enable }}
+          lz4_enable: ${{ inputs.lz4_enable }}
+          lz4kd_enable: ${{ inputs.lz4kd_enable }}
+          bbr_enable: ${{ inputs.bbr_enable }}
+          droidspaces_enable: ${{ inputs.droidspaces_enable }}
+          better_net: ${{ inputs.better_net }}
+          adios_enable: ${{ inputs.adios_enable }}
+          rekernel_enable: ${{ inputs.rekernel_enable }}
+          baseband_guard: ${{ inputs.baseband_guard }}
+          ccache_update: ${{ inputs.ccache_update }}
+          ccache_debug: ${{ inputs.ccache_debug }}
+          kernel_suffix: ${{ inputs.kernel_suffix }}
+          auto_release: ${{ inputs.auto_release }}
+  v110:
+    if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '110' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出引擎仓（私有）
+        uses: actions/checkout@v4
+        with:
+          repository: BailinT/gki-build-engine
+          ssh-key: ${{ secrets.ENGINE_KEY }}
+          path: .engine
+          persist-credentials: false
+
+      - name: 构建 fastbuild_5.10.110
+        uses: ./.engine/actions/fastbuild_5.10.110
+        with:
+          enable_hwid: ${{ inputs.enable_hwid }}
+          ksu_type: ${{ inputs.ksu_type }}
+          susfs_enable: ${{ inputs.susfs_enable }}
+          kpm_enable: ${{ inputs.kpm_enable }}
+          lz4_enable: ${{ inputs.lz4_enable }}
+          lz4kd_enable: ${{ inputs.lz4kd_enable }}
+          bbr_enable: ${{ inputs.bbr_enable }}
+          droidspaces_enable: ${{ inputs.droidspaces_enable }}
+          better_net: ${{ inputs.better_net }}
+          adios_enable: ${{ inputs.adios_enable }}
+          rekernel_enable: ${{ inputs.rekernel_enable }}
+          baseband_guard: ${{ inputs.baseband_guard }}
+          ccache_update: ${{ inputs.ccache_update }}
+          ccache_debug: ${{ inputs.ccache_debug }}
+          kernel_suffix: ${{ inputs.kernel_suffix }}
+          auto_release: ${{ inputs.auto_release }}
+  v149:
+    if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '149' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出引擎仓（私有）
+        uses: actions/checkout@v4
+        with:
+          repository: BailinT/gki-build-engine
+          ssh-key: ${{ secrets.ENGINE_KEY }}
+          path: .engine
+          persist-credentials: false
+
+      - name: 构建 fastbuild_5.10.149
+        uses: ./.engine/actions/fastbuild_5.10.149
+        with:
+          enable_hwid: ${{ inputs.enable_hwid }}
+          ksu_type: ${{ inputs.ksu_type }}
+          susfs_enable: ${{ inputs.susfs_enable }}
+          kpm_enable: ${{ inputs.kpm_enable }}
+          lz4_enable: ${{ inputs.lz4_enable }}
+          lz4kd_enable: ${{ inputs.lz4kd_enable }}
+          bbr_enable: ${{ inputs.bbr_enable }}
+          droidspaces_enable: ${{ inputs.droidspaces_enable }}
+          better_net: ${{ inputs.better_net }}
+          adios_enable: ${{ inputs.adios_enable }}
+          rekernel_enable: ${{ inputs.rekernel_enable }}
+          baseband_guard: ${{ inputs.baseband_guard }}
+          ccache_update: ${{ inputs.ccache_update }}
+          ccache_debug: ${{ inputs.ccache_debug }}
+          kernel_suffix: ${{ inputs.kernel_suffix }}
+          auto_release: ${{ inputs.auto_release }}
+  v168:
+    if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '168' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出引擎仓（私有）
+        uses: actions/checkout@v4
+        with:
+          repository: BailinT/gki-build-engine
+          ssh-key: ${{ secrets.ENGINE_KEY }}
+          path: .engine
+          persist-credentials: false
+
+      - name: 构建 fastbuild_5.10.168
+        uses: ./.engine/actions/fastbuild_5.10.168
+        with:
+          enable_hwid: ${{ inputs.enable_hwid }}
+          ksu_type: ${{ inputs.ksu_type }}
+          susfs_enable: ${{ inputs.susfs_enable }}
+          kpm_enable: ${{ inputs.kpm_enable }}
+          lz4_enable: ${{ inputs.lz4_enable }}
+          lz4kd_enable: ${{ inputs.lz4kd_enable }}
+          bbr_enable: ${{ inputs.bbr_enable }}
+          droidspaces_enable: ${{ inputs.droidspaces_enable }}
+          better_net: ${{ inputs.better_net }}
+          adios_enable: ${{ inputs.adios_enable }}
+          rekernel_enable: ${{ inputs.rekernel_enable }}
+          baseband_guard: ${{ inputs.baseband_guard }}
+          ccache_update: ${{ inputs.ccache_update }}
+          ccache_debug: ${{ inputs.ccache_debug }}
+          kernel_suffix: ${{ inputs.kernel_suffix }}
+          auto_release: ${{ inputs.auto_release }}
+  v209_mtk:
+    if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '209_mtk' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出引擎仓（私有）
+        uses: actions/checkout@v4
+        with:
+          repository: BailinT/gki-build-engine
+          ssh-key: ${{ secrets.ENGINE_KEY }}
+          path: .engine
+          persist-credentials: false
+
+      - name: 构建 fastbuild_5.10.209_mtk
+        uses: ./.engine/actions/fastbuild_5.10.209_mtk
+        with:
+          enable_hwid: ${{ inputs.enable_hwid }}
+          ksu_type: ${{ inputs.ksu_type }}
+          susfs_enable: ${{ inputs.susfs_enable }}
+          kpm_enable: ${{ inputs.kpm_enable }}
+          lz4_enable: ${{ inputs.lz4_enable }}
+          lz4kd_enable: ${{ inputs.lz4kd_enable }}
+          bbr_enable: ${{ inputs.bbr_enable }}
+          droidspaces_enable: ${{ inputs.droidspaces_enable }}
+          better_net: ${{ inputs.better_net }}
+          adios_enable: ${{ inputs.adios_enable }}
+          rekernel_enable: ${{ inputs.rekernel_enable }}
+          baseband_guard: ${{ inputs.baseband_guard }}
+          ccache_update: ${{ inputs.ccache_update }}
+          ccache_debug: ${{ inputs.ccache_debug }}
+          kernel_suffix: ${{ inputs.kernel_suffix }}
+          auto_release: ${{ inputs.auto_release }}
+  v236_mtk:
+    if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '236_mtk' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: 检出引擎仓（私有）
+        uses: actions/checkout@v4
+        with:
+          repository: BailinT/gki-build-engine
+          ssh-key: ${{ secrets.ENGINE_KEY }}
+          path: .engine
+          persist-credentials: false
+
+      - name: 构建 fastbuild_5.10.236_mtk
+        uses: ./.engine/actions/fastbuild_5.10.236_mtk
+        with:
+          enable_hwid: ${{ inputs.enable_hwid }}
+          ksu_type: ${{ inputs.ksu_type }}
+          susfs_enable: ${{ inputs.susfs_enable }}
+          kpm_enable: ${{ inputs.kpm_enable }}
+          lz4_enable: ${{ inputs.lz4_enable }}
+          lz4kd_enable: ${{ inputs.lz4kd_enable }}
+          bbr_enable: ${{ inputs.bbr_enable }}
+          droidspaces_enable: ${{ inputs.droidspaces_enable }}
+          better_net: ${{ inputs.better_net }}
+          adios_enable: ${{ inputs.adios_enable }}
+          rekernel_enable: ${{ inputs.rekernel_enable }}
+          baseband_guard: ${{ inputs.baseband_guard }}
+          ccache_update: ${{ inputs.ccache_update }}
+          ccache_debug: ${{ inputs.ccache_debug }}
+          kernel_suffix: ${{ inputs.kernel_suffix }}
+          auto_release: ${{ inputs.auto_release }}
