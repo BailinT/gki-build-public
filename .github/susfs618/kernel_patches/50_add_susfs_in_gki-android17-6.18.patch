@@ -652,7 +652,7 @@ index 5723280a0..356d8095b 100644
 +extern bool susfs_is_current_ksu_domain(void);
 +extern struct static_key_true susfs_is_sdcard_android_data_not_decrypted;
 +extern int susfs_get_non_sus_mnt_id_from_mnt(struct mount *orig_mnt);
-+extern int susfs_get_non_sus_mnt_id_unique_from_mnt(struct mount *orig_mnt);
++extern u64 susfs_get_non_sus_mnt_id_unique_from_mnt(struct mount *orig_mnt);
 +extern struct vfsmount *susfs_get_non_sus_vfsmnt_from_vfsmnt(struct vfsmount *vfsmnt);
 +
 +#define CL_COPY_MNT_NS BIT(25) /* used by copy_mnt_ns() */
@@ -2949,7 +2949,7 @@ diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
 index 0fc830d96..f09ba8a9e 100644
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -71,6 +71,13 @@
+@@ -71,6 +71,16 @@
  
  #include <trace/hooks/selinux.h>
  
@@ -2958,12 +2958,15 @@ index 0fc830d96..f09ba8a9e 100644
 +extern bool susfs_is_sus_type_rcu(u32 sid);
 +extern void susfs_spoof_avd_allowed_rcu(u32 s_type, u32 t_type, u32 c_type, u32 *avd_allowed);
 +extern struct selinux_state selinux_state;
++extern int susfs_security_context_to_sid(const char *scontext, u32 scontext_len, u32 *sid, gfp_t gfp);
++extern int susfs_security_context_str_to_sid(const char *scontext, u32 *sid, gfp_t gfp);
++extern void susfs_security_compute_av_user(u32 ssid, u32 tsid, u16 tclass, struct av_decision *avd);
 +#endif // #ifdef CONFIG_KSU_SUSFS
 +
  struct selinux_policy_convert_data {
  	struct convert_context_args args;
  	struct sidtab_convert_params sidtab_params;
-@@ -2256,11 +2263,23 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
+@@ -2256,11 +2266,23 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
  			pr_info("SELinux: Enabling MLS support...\n");
  	}
  
@@ -2987,7 +2990,7 @@ index 0fc830d96..f09ba8a9e 100644
  	seqno = newpolicy->latest_granting;
  
  	/* Install the new policy. */
-@@ -3025,8 +3044,18 @@ int security_set_bools(u32 len, const int *values)
+@@ -3025,8 +3047,18 @@ int security_set_bools(u32 len, const int *values)
  	/* Re-evaluate the conditional rules in the copy */
  	evaluate_cond_nodes(&newpolicy->policydb);
  
@@ -3006,7 +3009,7 @@ index 0fc830d96..f09ba8a9e 100644
  	seqno = newpolicy->latest_granting;
  
  	/* Install the new policy */
-@@ -3958,3 +3987,231 @@ int security_read_state_kernel(void **data, size_t *len)
+@@ -3958,3 +3990,231 @@ int security_read_state_kernel(void **data, size_t *len)
  	}
  	return err;
  }
