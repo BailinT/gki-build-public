@@ -1,0 +1,37 @@
+kernel/module: allow unsigned modules to export protected (KMI-listed) symbols
+
+6.18 has two independent MODULE_SIG_PROTECT gates for unsigned modules:
+  1. import gate (resolve_symbol): refuses to *import* a symbol carrying
+     KSYM_FLAG_PROTECTED  -> relaxed at modpost level (no-protect patch)
+  2. export gate (verify_exported_symbols): refuses to *export* a symbol that
+     is listed in __kexporttab  -> THIS PATCH
+
+On PYB110 (OnePlus 16) the vendor_dlkm modules are unsigned. cfg80211.ko
+re-exports KMI symbols like cfg80211_connect_done, so gate 2 rejects it with
+-EACCES, and then qca_cld3_fig_v2 fails with 47x "Unresolved symbol
+cfg80211_* (err -2)" -> Wi-Fi/BT cannot be enabled.
+
+Keep the CONFIG and the import gate; only turn the export check into a
+pr_debug so behaviour for signed modules is unchanged.
+
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index 8a36876..f826af3 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -1512,10 +1512,13 @@ static int verify_exported_symbols(struct module *mod)
+ 			return -ENOEXEC;
+ 		}
+ #ifdef CONFIG_MODULE_SIG_PROTECT
++		/* PYB110: vendor_dlkm modules are unsigned; they legitimately re-export
++		 * KMI-listed symbols (cfg80211_* etc). The export gate only makes sense
++		 * when modules can be signed, so skip it instead of -EACCES. The import
++		 * gate in resolve_symbol() stays (it is already relaxed via modpost). */
+ 		if (!mod->sig_ok && is_protected_export(s)) {
+-			pr_err("%s: exports protected symbol %s\n",
+-			       mod->name, kernel_symbol_name(s));
+-			return -EACCES;
++			pr_debug("%s: exports protected symbol %s (unsigned, allowed)\n",
++				 mod->name, kernel_symbol_name(s));
+ 		}
+ #endif
+ 	}

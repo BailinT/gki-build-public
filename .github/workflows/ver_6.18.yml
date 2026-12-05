@@ -1536,7 +1536,7 @@ jobs:
             fi
           fi
    
-      - name: 6.18 modpost -u protect 放行 (vendor 模块未签名, 保留 -t trim)
+      - name: 6.18 模块签名门禁放行 (modpost -u + 导出门)
         if: ${{ github.event.inputs.KERNEL_VERSION == '6.18' }}
         working-directory: kernel_workspace/common
         shell: bash
@@ -1553,6 +1553,21 @@ jobs:
           # 自检: protect 必须消失, trim 必须还在
           ! grep -qE '^\s*default_symbol_protected_status = true;' scripts/mod/modpost.c
           grep -qE '^\s*trim_unused_exports = true;' scripts/mod/modpost.c || { echo "::error::trim 不应被关闭"; exit 1; }
+
+          # 门②: verify_exported_symbols 对未签名模块导出 __kexporttab 符号 -EACCES
+          # (cfg80211.ko 导出 cfg80211_connect_done 被拒 -> qca_cld3 47 个 -2 -> WiFi 挂)
+          P2="$GITHUB_WORKSPACE/.github/patches/kmi/0002-module-allow-unsigned-protected-exports.patch"
+          [ -f "$P2" ] || { echo "::error::missing $P2"; exit 1; }
+          if grep -q 'exports protected symbol' kernel/module/main.c && grep -q 'return -EACCES' kernel/module/main.c; then
+            if patch --batch --forward -p1 < "$P2"; then
+              echo "module/main.c: 导出门已改为 pr_debug (未签名模块允许导出 KMI 符号)"
+            else
+              echo "::error::导出门补丁应用失败"; exit 1
+            fi
+          else
+            echo "导出门已是放行状态, 跳过"
+          fi
+          grep -q 'unsigned, allowed' kernel/module/main.c || { echo "::error::导出门自检失败"; exit 1; }
 
       - name: Commit kernel changes
         working-directory: kernel_workspace/common
