@@ -134,10 +134,6 @@ on:
         description: "是否切换sus提交"
         required: true
         default: false
-      sus_version:
-        description: "sus分支"
-        required: true
-        default: "123456789"
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -589,7 +585,7 @@ jobs:
             if [ "${{ github.event.inputs.sus_enable }}" = "true" ]; then
               echo "正在切换到sus提交"
               cd susfs4ksu
-              git checkout ${{ github.event.inputs.sus_version }}
+              git checkout main
               cd ..
             fi
            
