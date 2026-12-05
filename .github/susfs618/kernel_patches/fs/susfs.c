@@ -30,11 +30,11 @@
 #include "fuse/fuse_i.h"
 #include "mount.h"
 
-extern bool susfs_is_current_ksu_domain(void);
-extern void setup_selinux(const char *domain, struct cred *cred);
+extern __weak bool susfs_is_current_ksu_domain(void);
+extern __weak void setup_selinux(const char *domain, struct cred *cred);
 extern struct cred *ksu_cred;
-extern int susfs_get_non_sus_mnt_id_from_mnt(struct mount *orig_mnt);
-extern struct vfsmount *susfs_get_non_sus_vfsmnt_from_vfsmnt(struct vfsmount *vfsmnt);
+extern __weak int susfs_get_non_sus_mnt_id_from_mnt(struct mount *orig_mnt);
+extern __weak struct vfsmount *susfs_get_non_sus_vfsmnt_from_vfsmnt(struct vfsmount *vfsmnt);
 
 #ifdef CONFIG_KSU_SUSFS_ENABLE_LOG
 DEFINE_STATIC_KEY_TRUE(susfs_is_log_enabled);
@@ -864,8 +864,8 @@ out_copy_to_user:
 static DEFINE_MUTEX(susfs_mutex_lock_sus_kstat);
 static DEFINE_HASHTABLE(SUS_KSTAT_HLIST, 14);
 
-extern int calculate_f_flags_wrapper(struct vfsmount *mnt);
-extern int statfs_by_dentry_wrapper(struct dentry *dentry, struct kstatfs *buf);
+extern __weak int calculate_f_flags_wrapper(struct vfsmount *mnt);
+extern __weak int statfs_by_dentry_wrapper(struct dentry *dentry, struct kstatfs *buf);
 
 static int susfs_mark_inode_sus_kstat(char *target_pathname, struct st_susfs_sus_kstat_hlist *new_entry, bool is_update) {
 	struct path path;
@@ -2545,6 +2545,16 @@ static void susfs_run_extra_works(struct work_struct *work) {
 		return;
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 	susfs_run_sus_path_loop();
+
+/* ---- 弱默认实现 (分组二分: 某组文件未打补丁时保证链接通过) ----
+ * 真实定义存在时链接器选强符号, 这些永远不会被执行。 */
+__weak bool susfs_is_current_ksu_domain(void) { return false; }
+__weak void setup_selinux(const char *domain, struct cred *cred) { (void)domain; (void)cred; }
+__weak int susfs_get_non_sus_mnt_id_from_mnt(struct mount *orig_mnt) { return orig_mnt ? orig_mnt->mnt_id : 0; }
+__weak struct vfsmount *susfs_get_non_sus_vfsmnt_from_vfsmnt(struct vfsmount *vfsmnt) { return vfsmnt; }
+__weak int calculate_f_flags_wrapper(struct vfsmount *mnt) { (void)mnt; return 0; }
+__weak int statfs_by_dentry_wrapper(struct dentry *dentry, struct kstatfs *buf) { (void)dentry; (void)buf; return -ENOSYS; }
+
 #endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
 }
 

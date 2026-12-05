@@ -663,7 +663,29 @@ jobs:
            if [ "${{ github.event.inputs.KERNEL_VERSION }}" = "6.18" ]; then
              # 6.18: 补丁已按 6.18 源码重新锚定(WildKernels 移植), 下面的 6.12 自适应脚本
              # 在 6.18 树上找不到锚点会 fail-loud, 直接跳过; 严格应用, 有 .rej 即失败
-             patch --batch --forward -p1 -F 3 < "$SUSFS_PATCH"
+             # 按文件过滤 (hunk 级二分, patch_files.txt 里 # 开头=不打该文件)
+             # KERNEL_NAME 形如 "set:I" 时用 patch_files_I.txt (多包并行二分), 否则默认
+             SET_NAME="${{ github.event.inputs.KERNEL_NAME }}"
+             case "$SET_NAME" in
+               set:*) PF="$GITHUB_WORKSPACE/.github/susfs618/patch_files_${SET_NAME#set:}.txt"; SET_SUFFIX="-bisect${SET_NAME#set:}" ;;
+               *) PF="$GITHUB_WORKSPACE/.github/susfs618/patch_files.txt"; SET_SUFFIX="" ;;
+             esac
+             [ -f "$PF" ] || PF="$GITHUB_WORKSPACE/.github/susfs618/patch_files.txt"
+             echo "PATCH SET: $PF"
+             [ -f "$PF" ] || { echo "::error::missing $PF"; exit 1; }
+             ENABLED=$(grep -vE '^\s*#|^\s*$' "$PF" | sed 's/^\s*//' | tr '\n' ' ')
+             echo "SUSFS 打补丁文件: $ENABLED"
+             FILTERED="/tmp/susfs_filtered.patch"
+             if command -v filterdiff >/dev/null 2>&1; then
+               ARGS=""; for f in $ENABLED; do ARGS="$ARGS -i $f"; done
+               filterdiff $ARGS < "$SUSFS_PATCH" > "$FILTERED" || { echo "::error::filterdiff 失败"; exit 1; }
+             else
+               sudo apt-get install -y patchutils >/dev/null 2>&1 || true
+               ARGS=""; for f in $ENABLED; do ARGS="$ARGS -i $f"; done
+               filterdiff $ARGS < "$SUSFS_PATCH" > "$FILTERED" || { echo "::error::filterdiff 失败"; exit 1; }
+             fi
+             grep -c '^diff --git' "$FILTERED" | xargs -I{} echo "过滤后文件数: {}"
+             patch --batch --forward -p1 -F 3 < "$FILTERED"
              if find . -name "*.rej" | grep -q .; then
                echo "::error::SUSFS 6.18 补丁存在 .rej 拒绝:"
                find . -name "*.rej" -exec sh -c 'echo "--- $1"; head -30 "$1"' _ {} \;

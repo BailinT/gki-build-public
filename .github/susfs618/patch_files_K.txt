@@ -1,0 +1,30 @@
+# 二分组 K: 只打这些文件的 hunk (fs/Makefile 每组必带, 否则 susfs.o 不编译)
+
+fs/Makefile
+fs/namespace.c
+fs/proc_namespace.c
+fs/proc/fd.c
+fs/notify/fdinfo.c
+fs/super.c
+
+# block/ioprio.c
+# drivers/input/input.c
+# fs/exec.c
+# fs/namei.c
+# fs/open.c
+# fs/proc/base.c
+# fs/proc/bootconfig.c
+# fs/proc/task_mmu.c
+# fs/read_write.c
+# fs/readdir.c
+# fs/stat.c
+# fs/statfs.c
+# kernel/kallsyms.c
+# kernel/reboot.c
+# kernel/sys.c
+# mm/memory.c
+# security/selinux/avc.c
+# security/selinux/hooks.c
+# security/selinux/selinuxfs.c
+# security/selinux/ss/services.c
+# security/selinux/status.c
