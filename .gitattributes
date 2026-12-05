@@ -1,0 +1,6 @@
+# 强制 patch/脚本/c 源文件用 LF，防止 Windows CRLF 破坏补丁
+*.patch text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
