@@ -660,13 +660,25 @@ jobs:
 
            # 按源码适配 pagemap；已有声明或未使用变量时自动跳过，不能再无条件删除声明。
            SUSFS_PATCH="50_add_susfs_in_gki-${{ github.event.inputs.ANDROID_VERSION }}-${{ github.event.inputs.KERNEL_VERSION }}.patch"
-           python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_pagemap.py" "$PWD" --patch "$SUSFS_PATCH"
-           python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_namespace_patch.py" "$PWD" "$SUSFS_PATCH"
-           # task_mmu.c 整体按当前源码重建并零模糊应用，失败立即停止。
-           python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_smaps_rollup_patch.py" "$PWD" "$SUSFS_PATCH" --apply
-           patch --batch -p1 -F 3 < "$SUSFS_PATCH" || true
-           python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_pagemap.py" "$PWD"
-           python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_smaps_rollup_patch.py" "$PWD" --verify
+           if [ "${{ github.event.inputs.KERNEL_VERSION }}" = "6.18" ]; then
+             # 6.18: 补丁已按 6.18 源码重新锚定(WildKernels 移植), 下面的 6.12 自适应脚本
+             # 在 6.18 树上找不到锚点会 fail-loud, 直接跳过; 严格应用, 有 .rej 即失败
+             patch --batch --forward -p1 -F 3 < "$SUSFS_PATCH"
+             if find . -name "*.rej" | grep -q .; then
+               echo "::error::SUSFS 6.18 补丁存在 .rej 拒绝:"
+               find . -name "*.rej" -exec sh -c 'echo "--- $1"; head -30 "$1"' _ {} \;
+               exit 1
+             fi
+             echo "SUSFS 6.18 补丁干净应用"
+           else
+             python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_pagemap.py" "$PWD" --patch "$SUSFS_PATCH"
+             python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_namespace_patch.py" "$PWD" "$SUSFS_PATCH"
+             # task_mmu.c 整体按当前源码重建并零模糊应用，失败立即停止。
+             python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_smaps_rollup_patch.py" "$PWD" "$SUSFS_PATCH" --apply
+             patch --batch -p1 -F 3 < "$SUSFS_PATCH" || true
+             python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_pagemap.py" "$PWD"
+             python3 "$GITHUB_WORKSPACE/.github/scripts/fix_susfs_smaps_rollup_patch.py" "$PWD" --verify
+           fi
 
            # Revert
            if [ "$fake_patched" = 1 ]; then
