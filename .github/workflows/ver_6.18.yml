@@ -136,6 +136,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
     env:
       CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
       CCACHE_NOHASHDIR: "true"
@@ -143,6 +146,7 @@ jobs:
       KERNEL_PAGE_SIZE: ${{ inputs.page_size || '4k' }}
       ARTIFACT_PAGE_SIZE_SUFFIX: ${{ inputs.page_size == '16k' && '-16k' || '' }}
       TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+      CCACHE_DIR: ${{ github.workspace }}/.ccache-6.18
     steps:
       - name: Ensure 8 GiB swap
         shell: bash
@@ -176,6 +180,16 @@ jobs:
          sudo apt update
          sudo apt install -y curl ccache git python3 repo libelf-dev
         
+      - name: 载入构建缓存
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ github.workspace }}/.ccache-6.18
+            ~/.cache/bazel
+          key: ccache-6.18-2026-06-${{ runner.os }}-v1
+          restore-keys: |
+            ccache-6.18-2026-06-${{ runner.os }}-
+            ccache-6.18-
       - name: Install repo tool
         run: |
          curl https://storage.googleapis.com/git-repo-downloads/repo > ~/repo
@@ -1518,6 +1532,30 @@ jobs:
               tools/bazel run --jobs="$(nproc)" --make_jobs="$(nproc)" --config=fast --config=stamp "${PAGE_SIZE_FLAGS[@]}" //common:kernel_aarch64_dist -- "$DIST_ARG"
             fi
           fi
+
+      - name: 保存构建缓存
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ github.workspace }}/.ccache-6.18
+            ~/.cache/bazel
+          key: ccache-6.18-2026-06-${{ runner.os }}-v1
+
+      - name: 上传 ccache 到公共缓存
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          [ -d "$CCACHE_DIR" ] || { echo "no ccache dir"; exit 0; }
+          FILE_NAME="ccache-6.18.21-2026-06.tar.zst"
+          tar -I zstd -cf "/tmp/$FILE_NAME" -C "$(dirname "$CCACHE_DIR")" "$(basename "$CCACHE_DIR")" || exit 0
+          [ -s "/tmp/$FILE_NAME" ] || { echo "empty"; exit 0; }
+          TAG="public-ccache"
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "public ccache" --notes "auto-generated" || true
+          gh release upload "$TAG" "/tmp/$FILE_NAME" -R "$GITHUB_REPOSITORY" --clobber || echo "::warning::ccache upload failed"
 
       - name: Make AnyKernel3
         run: |
