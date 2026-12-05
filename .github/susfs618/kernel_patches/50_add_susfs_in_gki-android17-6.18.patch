@@ -636,7 +636,7 @@ diff --git a/fs/namespace.c b/fs/namespace.c
 index 5723280a0..356d8095b 100644
 --- a/fs/namespace.c
 +++ b/fs/namespace.c
-@@ -34,11 +34,21 @@
+@@ -34,11 +34,24 @@
  #include <linux/mnt_idmapping.h>
  #include <linux/pidfs.h>
  #include <linux/nstree.h>
@@ -651,6 +651,9 @@ index 5723280a0..356d8095b 100644
 +#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
 +extern bool susfs_is_current_ksu_domain(void);
 +extern struct static_key_true susfs_is_sdcard_android_data_not_decrypted;
++extern int susfs_get_non_sus_mnt_id_from_mnt(struct mount *orig_mnt);
++extern int susfs_get_non_sus_mnt_id_unique_from_mnt(struct mount *orig_mnt);
++extern struct vfsmount *susfs_get_non_sus_vfsmnt_from_vfsmnt(struct vfsmount *vfsmnt);
 +
 +#define CL_COPY_MNT_NS BIT(25) /* used by copy_mnt_ns() */
 +#endif // #ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
@@ -658,7 +661,7 @@ index 5723280a0..356d8095b 100644
  /* Maximum number of mounts in a mount namespace */
  static unsigned int sysctl_mount_max __read_mostly = 100000;
  
-@@ -83,6 +93,9 @@ static DEFINE_IDA(mnt_group_ida);
+@@ -83,6 +96,9 @@ static DEFINE_IDA(mnt_group_ida);
  /* Don't allow confusion with old 32bit mount ID */
  #define MNT_UNIQUE_ID_OFFSET (1ULL << 31)
  static u64 mnt_id_ctr = MNT_UNIQUE_ID_OFFSET;
@@ -668,7 +671,7 @@ index 5723280a0..356d8095b 100644
  
  static struct hlist_head *mount_hashtable __ro_after_init;
  static struct hlist_head *mountpoint_hashtable __ro_after_init;
-@@ -231,6 +244,10 @@ static int mnt_alloc_id(struct mount *mnt)
+@@ -231,6 +247,10 @@ static int mnt_alloc_id(struct mount *mnt)
  
  static void mnt_free_id(struct mount *mnt)
  {
@@ -679,7 +682,7 @@ index 5723280a0..356d8095b 100644
  	xa_erase(&mnt_id_xa, mnt->mnt_id);
  }
  
-@@ -239,7 +256,25 @@ static void mnt_free_id(struct mount *mnt)
+@@ -239,7 +259,25 @@ static void mnt_free_id(struct mount *mnt)
   */
  static int mnt_alloc_group_id(struct mount *mnt)
  {
@@ -705,7 +708,7 @@ index 5723280a0..356d8095b 100644
  
  	if (res < 0)
  		return res;
-@@ -289,6 +324,130 @@ int mnt_get_count(struct mount *mnt)
+@@ -289,6 +327,130 @@ int mnt_get_count(struct mount *mnt)
  #endif
  }
  
@@ -836,7 +839,7 @@ index 5723280a0..356d8095b 100644
  static struct mount *alloc_vfsmnt(const char *name)
  {
  	struct mount *mnt = kmem_cache_zalloc(mnt_cache, GFP_KERNEL);
-@@ -798,6 +957,20 @@ struct mount *__lookup_mnt(struct vfsmount *mnt, struct dentry *dentry)
+@@ -798,6 +960,20 @@ struct mount *__lookup_mnt(struct vfsmount *mnt, struct dentry *dentry)
  	struct hlist_head *head = m_hash(mnt, dentry);
  	struct mount *p;
  
@@ -857,7 +860,7 @@ index 5723280a0..356d8095b 100644
  	hlist_for_each_entry_rcu(p, head, mnt_hash)
  		if (&p->mnt_parent->mnt == mnt && p->mnt_mountpoint == dentry)
  			return p;
-@@ -1182,7 +1355,21 @@ struct vfsmount *vfs_create_mount(struct fs_context *fc)
+@@ -1182,7 +1358,21 @@ struct vfsmount *vfs_create_mount(struct fs_context *fc)
  	if (!fc->root)
  		return ERR_PTR(-EINVAL);
  
@@ -879,7 +882,7 @@ index 5723280a0..356d8095b 100644
  	if (!mnt)
  		return ERR_PTR(-ENOMEM);
  
-@@ -1249,14 +1436,53 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
+@@ -1249,14 +1439,53 @@ static struct mount *clone_mnt(struct mount *old, struct dentry *root,
  {
  	struct mount *mnt;
  	int err;
@@ -933,7 +936,7 @@ index 5723280a0..356d8095b 100644
  	if (flag & (CL_SLAVE | CL_PRIVATE))
  		mnt->mnt_group_id = 0; /* not a peer of original */
  	else
-@@ -1499,6 +1725,12 @@ static struct mount *mnt_find_id_at(struct mnt_namespace *ns, u64 mnt_id)
+@@ -1499,6 +1728,12 @@ static struct mount *mnt_find_id_at(struct mnt_namespace *ns, u64 mnt_id)
  			node = node->rb_right;
  		}
  	}
@@ -946,7 +949,7 @@ index 5723280a0..356d8095b 100644
  	return ret;
  }
  
-@@ -4137,6 +4369,9 @@ struct mnt_namespace *copy_mnt_ns(u64 flags, struct mnt_namespace *ns,
+@@ -4137,6 +4372,9 @@ struct mnt_namespace *copy_mnt_ns(u64 flags, struct mnt_namespace *ns,
  	copy_flags = CL_COPY_UNBINDABLE | CL_EXPIRE;
  	if (user_ns != ns->user_ns)
  		copy_flags |= CL_SLAVE;
@@ -956,7 +959,7 @@ index 5723280a0..356d8095b 100644
  	new = copy_tree(old, old->mnt.mnt_root, copy_flags);
  	if (IS_ERR(new)) {
  		emptied_ns = new_ns;
-@@ -5897,6 +6132,12 @@ static ssize_t do_listmount(struct klistmount *kls, bool reverse)
+@@ -5897,6 +6135,12 @@ static ssize_t do_listmount(struct klistmount *kls, bool reverse)
  			continue;
  		if (!is_path_reachable(r, r->mnt.mnt_root, &orig))
  			continue;
@@ -969,7 +972,7 @@ index 5723280a0..356d8095b 100644
  		*mnt_ids = r->mnt_id_unique;
  		mnt_ids++;
  		nr_mnt_ids--;
-@@ -6324,3 +6565,58 @@ static int __init init_fs_namespace_sysctls(void)
+@@ -6324,3 +6568,58 @@ static int __init init_fs_namespace_sysctls(void)
  fs_initcall(init_fs_namespace_sysctls);
  
  #endif /* CONFIG_SYSCTL */
@@ -2572,7 +2575,7 @@ index ec7213e43..36e05f3b6 100644
 +#ifdef CONFIG_KSU_SUSFS
 +static int susfs_selinux_lsm_setattr(u64 attr, void *value, size_t size)
 +{
-+	struct task_security_struct *tsec;
++	struct cred_security_struct *crsec;
 +	struct cred *new;
 +	u32 mysid = current_sid(), sid = 0, ptsid;
 +	int error;
@@ -2658,11 +2661,11 @@ index ec7213e43..36e05f3b6 100644
 +	   operation.  See selinux_bprm_creds_for_exec for the execve
 +	   checks and may_create for the file creation checks. The
 +	   operation will then fail if the context is not permitted. */
-+	tsec = selinux_cred(new);
++	crsec = selinux_cred(new);
 +	if (attr == LSM_ATTR_EXEC) {
-+		tsec->exec_sid = sid;
++		crsec->exec_sid = sid;
 +	} else if (attr == LSM_ATTR_FSCREATE) {
-+		tsec->create_sid = sid;
++		crsec->create_sid = sid;
 +	} else if (attr == LSM_ATTR_KEYCREATE) {
 +		if (sid) {
 +			error = avc_has_perm(mysid, sid,
@@ -2670,22 +2673,22 @@ index ec7213e43..36e05f3b6 100644
 +			if (error)
 +				goto abort_change;
 +		}
-+		tsec->keycreate_sid = sid;
++		crsec->keycreate_sid = sid;
 +	} else if (attr == LSM_ATTR_SOCKCREATE) {
-+		tsec->sockcreate_sid = sid;
++		crsec->sockcreate_sid = sid;
 +	} else if (attr == LSM_ATTR_CURRENT) {
 +		error = -EINVAL;
 +		if (sid == 0)
 +			goto abort_change;
 +
 +		if (!current_is_single_threaded()) {
-+			error = security_bounded_transition(tsec->sid, sid);
++			error = security_bounded_transition(crsec->sid, sid);
 +			if (error)
 +				goto abort_change;
 +		}
 +
 +		/* Check permissions for the transition. */
-+		error = avc_has_perm(tsec->sid, sid, SECCLASS_PROCESS,
++		error = avc_has_perm(crsec->sid, sid, SECCLASS_PROCESS,
 +				     PROCESS__DYNTRANSITION, NULL);
 +		if (error)
 +			goto abort_change;
@@ -2700,7 +2703,7 @@ index ec7213e43..36e05f3b6 100644
 +				goto abort_change;
 +		}
 +
-+		tsec->sid = sid;
++		crsec->sid = sid;
 +	} else {
 +		error = -EINVAL;
 +		goto abort_change;
