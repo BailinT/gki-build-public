@@ -581,8 +581,22 @@ jobs:
         if: ${{ env.KSU_SUSFS_ENABLED == 'true' }}
         run: |
            cd kernel_workspace
-           git clone https://gitlab.com/simonpunk/susfs4ksu.git -b gki-${{ github.event.inputs.ANDROID_VERSION }}-${{ github.event.inputs.KERNEL_VERSION }}
-            if [ "${{ github.event.inputs.sus_enable }}" = "true" ]; then
+           # 6.18: simonpunk/susfs4ksu 没有 gki-android17-6.18 分支，用本地移植包
+           # (来源 WildKernels/GKI_KernelSU_SUSFS susfs618 bundle, 从 6.12 端口,
+           #  目录布局与官方 checkout 一致, 后续步骤无需改动)
+           if [ "${{ github.event.inputs.KERNEL_VERSION }}" = "6.18" ]; then
+             BUNDLE="$GITHUB_WORKSPACE/.github/susfs618/kernel_patches"
+             [ -d "$BUNDLE" ] || { echo "::error::missing local susfs618 bundle: $BUNDLE"; exit 1; }
+             rm -rf susfs4ksu && mkdir -p susfs4ksu/kernel_patches
+             cp -a "$BUNDLE/." susfs4ksu/kernel_patches/
+             for f in 50_add_susfs_in_gki-android17-6.18.patch fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h KernelSU/10_enable_susfs_for_ksu.patch; do
+               [ -s "susfs4ksu/kernel_patches/$f" ] || { echo "::error::susfs618 bundle incomplete: $f"; exit 1; }
+             done
+             echo "SUSFS 6.18 local bundle ready (ported from gki-android16-6.12, upstream 68f62fae)"
+           else
+             git clone https://gitlab.com/simonpunk/susfs4ksu.git -b gki-${{ github.event.inputs.ANDROID_VERSION }}-${{ github.event.inputs.KERNEL_VERSION }}
+           fi
+            if [ "${{ github.event.inputs.sus_enable }}" = "true" ] && [ -d susfs4ksu/.git ]; then
               echo "正在切换到sus提交"
               cd susfs4ksu
               git checkout main
