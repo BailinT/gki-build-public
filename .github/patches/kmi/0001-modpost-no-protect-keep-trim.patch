@@ -1,0 +1,31 @@
+Disable modpost's -u KMI protect gate only; keep -t trim.
+
+6.13+ modpost added two gates:
+  case 't'  trim_unused_exports = true           -> KEPT (stock kernel has it too,
+                                                       keeps __ksymtab/ABI identical)
+  case 'u'  default_symbol_protected_status = true -> REMOVED
+
+Why -u must go on this device: OPPO PYB110 vendor_dlkm modules are NOT signed
+(no '~Module signature appended~' marker). With protect on, every vendor module
+that imports a non-whitelisted export fails resolve_symbol() with -EACCES:
+
+  netfs: Unresolved symbol readahead_expand (err -13)
+  rust_binder: Unresolved symbol d_alloc_name (err -13)
+  qca_cld3_fig_v2: Unresolved symbol cfg80211_connect_done (err -2)
+
+CONFIG is untouched (CONFIG_TRIM_UNUSED_KSYMS stays y, -u whitelist still passed),
+so Kleaf's defconfig assertion and kmi_symbol_list_strict_mode are unaffected.
+No CRC changes: exports are the same set, only the PROTECTED flag is dropped.
+
+diff --git a/scripts/mod/modpost.c b/scripts/mod/modpost.c
+index d685b1b..afa744e 100644
+--- a/scripts/mod/modpost.c
++++ b/scripts/mod/modpost.c
+@@ -2363,7 +2363,6 @@ int main(int argc, char **argv)
+ 			break;
+ 		case 'u':
+ 			unused_exports_white_list = optarg;
+-			default_symbol_protected_status = true;
+ 			break;
+ 		case 'W':
+ 			extra_warn = true;

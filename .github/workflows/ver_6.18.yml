@@ -1536,22 +1536,23 @@ jobs:
             fi
           fi
    
-      - name: 6.18 modpost 门禁放行 (vendor 模块 Unknown symbol / protected symbol)
+      - name: 6.18 modpost -u protect 放行 (vendor 模块未签名, 保留 -t trim)
         if: ${{ github.event.inputs.KERNEL_VERSION == '6.18' }}
         working-directory: kernel_workspace/common
         shell: bash
         run: |
           set -euo pipefail
-          P="$GITHUB_WORKSPACE/.github/patches/kmi/0001-modpost-no-protect-no-trim.patch"
+          P="$GITHUB_WORKSPACE/.github/patches/kmi/0001-modpost-no-protect-keep-trim.patch"
           [ -f "$P" ] || { echo "::error::missing $P"; exit 1; }
-          if grep -q 'trim_unused_exports = true' scripts/mod/modpost.c; then
+          if grep -q 'default_symbol_protected_status = true' scripts/mod/modpost.c; then
             patch --batch --forward -p1 < "$P"
-            echo "modpost: -t trim / -u protect 已在源码层关闭 (CONFIG 不动, Kleaf 断言不受影响)"
+            echo "modpost: -u protect 已关 (vendor 模块未签名, -EACCES 拒载); -t trim 保留 (与原厂 ABI 一致)"
           else
-            echo "modpost 门禁已是放行状态, 跳过"
+            echo "modpost -u protect 已是关闭状态, 跳过"
           fi
-          # 自检: 两处赋值都不应再存在
-          ! grep -qE '^\s*trim_unused_exports = true;|^\s*default_symbol_protected_status = true;' scripts/mod/modpost.c
+          # 自检: protect 必须消失, trim 必须还在
+          ! grep -qE '^\s*default_symbol_protected_status = true;' scripts/mod/modpost.c
+          grep -qE '^\s*trim_unused_exports = true;' scripts/mod/modpost.c || { echo "::error::trim 不应被关闭"; exit 1; }
 
       - name: Commit kernel changes
         working-directory: kernel_workspace/common
