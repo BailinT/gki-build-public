@@ -1407,15 +1407,15 @@ jobs:
           # SUSFS配置
           if [ "$KSU_SUSFS_ENABLED" = "true" ]; then
             echo "CONFIG_KSU_SUSFS=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_SUS_PATH=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_SUS_MAP=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_SUS_MOUNT=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_SUS_KSTAT=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_SPOOF_UNAME=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_ENABLE_LOG=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG=y" >> "$CONFIG_FILE"
-            echo "CONFIG_KSU_SUSFS_OPEN_REDIRECT=y" >> "$CONFIG_FILE"
+            # 子功能开关从仓库文件读取 (# 开头=关), 便于二分
+            FEAT="$GITHUB_WORKSPACE/.github/susfs618/susfs_features.txt"
+            [ -f "$FEAT" ] || { echo "::error::missing $FEAT"; exit 1; }
+            while IFS= read -r line; do
+              line="${line%%#*}"; line="$(echo "$line" | tr -d "[:space:]")"
+              [ -z "$line" ] && continue
+              echo "${line}=y" >> "$CONFIG_FILE"
+            done < "$FEAT"
+            echo "SUSFS 子功能:"; grep "^CONFIG_KSU_SUSFS_" "$CONFIG_FILE" | tr "\n" " "; echo
             # 按参考流程检测内联 hook；补丁缺少调用点时使用默认 Tracepoint。
             if [ "$KSU_VARIANT" = "FinaSU" ]; then
               chmod +x KernelSU/kernel/tools/check_susfs_inline.sh 2>/dev/null || true
