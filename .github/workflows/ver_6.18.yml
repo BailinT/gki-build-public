@@ -59,6 +59,11 @@ on:
           - 'false'
           - 'builtin'
           - 'kpn'
+      KERNEL_TAG:
+        description: "精确锁定 ACK tag（如 android17-6.18-2026-06_r28；留空=用分支头）"
+        type: string
+        required: false
+        default: ''
       KERNEL_NAME:
         type: string
         description: "内核后缀（默认 -1 保留原生后缀，留空生成随机后缀，填写其他文字可自定义）"
@@ -244,6 +249,18 @@ jobs:
           repo --trace sync -c -j"$(nproc --all)" --no-tags --fail-fast
 
           rm common/android/abi_gki_protected_exports_* || echo "No protected exports!"
+
+      - name: 锁定精确 ACK tag
+        if: ${{ inputs.KERNEL_TAG != '' }}
+        shell: bash
+        working-directory: kernel_workspace/common
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.KERNEL_TAG }}"
+          echo "锁定 tag: $TAG"
+          git fetch --depth=1 origin "refs/tags/${TAG}:refs/tags/${TAG}" 2>/dev/null || git fetch origin "refs/tags/${TAG}:refs/tags/${TAG}"
+          git checkout -f "$TAG"
+          git log -1 --format='%H %s'
 
       - name: Check 16 KB Kleaf support
         if: ${{ inputs.page_size == '16k' }}
