@@ -71,6 +71,11 @@ on:
         required: false
         type: boolean
         default: false
+      hmbird_enable:
+        description: 启用风驰 (HMBird) 调度器 (仅 6.6.66 / 6.6.118; 替换 SLIM_SCHED)
+        required: false
+        type: boolean
+        default: false
       baseband_guard:
         description: 基带保护
         required: false
@@ -397,6 +402,7 @@ jobs:
         ccache_debug: ${{ inputs.ccache_debug }}
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
+        hmbird_enable: ${{ inputs.hmbird_enable }}
   v89:
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '89' }}
     runs-on: ubuntu-24.04
@@ -577,6 +583,7 @@ jobs:
         ccache_debug: ${{ inputs.ccache_debug }}
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
+        hmbird_enable: ${{ inputs.hmbird_enable }}
   v118_mtk:
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '118_mtk' }}
     runs-on: ubuntu-24.04
