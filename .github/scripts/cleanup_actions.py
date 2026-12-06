@@ -48,11 +48,14 @@ def main():
     keep = {int(x) for x in os.environ.get('CLEANUP_KEEP_RUN_IDS', '').split(',') if x.strip()}
     keep.add(int(os.environ['GITHUB_RUN_ID']))
     cutoff = datetime.now(timezone.utc) - timedelta(days=days)
+    # artifacts: hours (public repos must not host kernel binaries for days)
+    ahours = float(os.environ.get('CLEANUP_ARTIFACT_RETENTION_HOURS', '6'))
+    acutoff = datetime.now(timezone.utc) - timedelta(hours=ahours)
     root = '/repos/' + repo
-    counts = {'artifacts': 0, 'runs': 0, 'dry_run': dry, 'days': days}
+    counts = {'artifacts': 0, 'runs': 0, 'dry_run': dry, 'days': days, 'artifact_hours': ahours}
 
     for art in items(root + '/actions/artifacts', 'artifacts', token):
-        if not old(art, cutoff):
+        if not old(art, acutoff):
             continue
         rid = (art.get('workflow_run') or {}).get('id')
         if rid is not None:
