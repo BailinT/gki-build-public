@@ -61,7 +61,7 @@ on:
         required: true
         default: false
       enable_susfs:
-        description: 是否移植 SUSFS（none 模式自动跳过；默认关 = 免费档，付费档手动勾 true）
+        description: 是否移植 SUSFS（none 模式自动跳过）
         required: false
         default: false
         type: boolean
