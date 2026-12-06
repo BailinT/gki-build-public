@@ -106,6 +106,8 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ENGINE_UPLOAD_TOKEN: ${{ secrets.ENGINE_UPLOAD_TOKEN }}
+      ENGINE_REPO: ${{ secrets.ENGINE_REPO }}
     steps:
     - name: 打码（引擎仓名）
       shell: bash
@@ -119,7 +121,9 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        echo "engine repo masked"'
+        printf "::add-mask::%s
+" "$ENGINE_UPLOAD_TOKEN"
+echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -166,6 +170,8 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ENGINE_UPLOAD_TOKEN: ${{ secrets.ENGINE_UPLOAD_TOKEN }}
+      ENGINE_REPO: ${{ secrets.ENGINE_REPO }}
     steps:
     - name: 打码（引擎仓名）
       shell: bash
@@ -179,7 +185,9 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        echo "engine repo masked"'
+        printf "::add-mask::%s
+" "$ENGINE_UPLOAD_TOKEN"
+echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -226,6 +234,8 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ENGINE_UPLOAD_TOKEN: ${{ secrets.ENGINE_UPLOAD_TOKEN }}
+      ENGINE_REPO: ${{ secrets.ENGINE_REPO }}
     steps:
     - name: 打码（引擎仓名）
       shell: bash
@@ -239,7 +249,9 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        echo "engine repo masked"'
+        printf "::add-mask::%s
+" "$ENGINE_UPLOAD_TOKEN"
+echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -286,6 +298,8 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ENGINE_UPLOAD_TOKEN: ${{ secrets.ENGINE_UPLOAD_TOKEN }}
+      ENGINE_REPO: ${{ secrets.ENGINE_REPO }}
     steps:
     - name: 打码（引擎仓名）
       shell: bash
@@ -299,7 +313,9 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        echo "engine repo masked"'
+        printf "::add-mask::%s
+" "$ENGINE_UPLOAD_TOKEN"
+echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -346,6 +362,8 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ENGINE_UPLOAD_TOKEN: ${{ secrets.ENGINE_UPLOAD_TOKEN }}
+      ENGINE_REPO: ${{ secrets.ENGINE_REPO }}
     steps:
     - name: 打码（引擎仓名）
       shell: bash
@@ -359,7 +377,9 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        echo "engine repo masked"'
+        printf "::add-mask::%s
+" "$ENGINE_UPLOAD_TOKEN"
+echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -406,6 +426,8 @@ jobs:
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      ENGINE_UPLOAD_TOKEN: ${{ secrets.ENGINE_UPLOAD_TOKEN }}
+      ENGINE_REPO: ${{ secrets.ENGINE_REPO }}
     steps:
     - name: 打码（引擎仓名）
       shell: bash
@@ -419,7 +441,9 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        echo "engine repo masked"'
+        printf "::add-mask::%s
+" "$ENGINE_UPLOAD_TOKEN"
+echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
