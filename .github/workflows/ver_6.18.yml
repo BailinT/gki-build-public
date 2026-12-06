@@ -2,7 +2,7 @@ name: ver_6.18（公开壳）
 permissions:
   contents: read
   actions: write
-on:
+true:
   workflow_dispatch:
     inputs:
       enable_hwid:
@@ -83,6 +83,11 @@ on:
         required: false
         type: boolean
         default: false
+      adios_enable:
+        description: ADIOS IO 调度器 (6.18 移植版)
+        required: false
+        type: boolean
+        default: false
       enable_Unicode_bypass_Fix:
         description: Unicode bypass Fix (引擎本地 6.1+ 补丁, 仅打 utf8data.c_shipped)
         required: false
@@ -145,3 +150,4 @@ jobs:
         sus_enable: ${{ inputs.sus_enable }}
         bbr_default_enable: ${{ inputs.bbr_default_enable }}
         enable_Unicode_bypass_Fix: ${{ inputs.enable_Unicode_bypass_Fix }}
+        adios_enable: ${{ inputs.adios_enable }
