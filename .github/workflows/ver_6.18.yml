@@ -2,7 +2,7 @@ name: ver_6.18（公开壳）
 permissions:
   contents: read
   actions: write
-true:
+on:
   workflow_dispatch:
     inputs:
       enable_hwid:
@@ -150,4 +150,4 @@ jobs:
         sus_enable: ${{ inputs.sus_enable }}
         bbr_default_enable: ${{ inputs.bbr_default_enable }}
         enable_Unicode_bypass_Fix: ${{ inputs.enable_Unicode_bypass_Fix }}
-        adios_enable: ${{ inputs.adios_enable }
+        adios_enable: ${{ inputs.adios_enable }}
