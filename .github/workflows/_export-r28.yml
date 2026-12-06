@@ -1,0 +1,21 @@
+name: export-r28-src
+on: workflow_dispatch
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉 r28 清单并导出 3 个文件
+        run: |
+          set -e
+          mkdir kw && cd kw
+          export REPO_ALLOW_SHALLOW=1
+          repo init --depth=1 --standalone-manifest --no-use-superproject -u "https://ci.android.com/builds/submitted/15926176/kernel_aarch64/latest/raw/manifest_15926176.xml" >/dev/null 2>&1
+          repo sync -c -j8 --no-tags --fail >/dev/null 2>&1
+          mkdir -p ../out
+          cp common/fs/statfs.c common/fs/namespace.c common/fs/super.c common/include/linux/susfs_def.h ../out/ 2>/dev/null || true
+          grep -n 'statfs_by_dentry\|calculate_f_flags\|^int vfs_statfs' common/fs/statfs.c > ../out/statfs.grep
+          grep -n 'susfs_get_non_sus_vfsmnt_from_vfsmnt\|mnt_id_unique\|struct mount \*lookup_mnt\|__lookup_mnt' common/fs/namespace.c | head -30 > ../out/namespace.grep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r28-src
+          path: out/
