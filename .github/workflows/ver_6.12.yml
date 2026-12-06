@@ -127,8 +127,10 @@ jobs:
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -191,8 +193,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -255,8 +259,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -319,8 +325,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -383,8 +391,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -448,8 +458,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -512,8 +524,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -576,8 +590,10 @@ echo "engine repo masked"'
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
         printf "::add-mask::%s
-" "$ENGINE_UPLOAD_TOKEN"
-echo "engine repo masked"'
+
+        " "$ENGINE_UPLOAD_TOKEN"
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
