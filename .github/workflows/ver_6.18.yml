@@ -123,28 +123,13 @@ jobs:
       uses: ./.engine/actions/fastbuild_6.18.21_gki
       with:
         enable_hwid: ${{ inputs.enable_hwid }}
-        ci_VERSION: ${{ inputs.ci_VERSION }}
         CI_BUILD_ID: ${{ inputs.CI_BUILD_ID }}
         use_ci_build_number: ${{ inputs.use_ci_build_number }}
         ANDROID_VERSION: ${{ inputs.ANDROID_VERSION }}
         KERNEL_VERSION: ${{ inputs.KERNEL_VERSION }}
         page_size: ${{ inputs.page_size }}
         ksu_variant: ${{ inputs.ksu_variant }}
-        sukisu_version: ${{ inputs.sukisu_version }}
-        ksu_version_override: ${{ inputs.ksu_version_override }}
         kpm_enable: ${{ inputs.kpm_enable }}
-        KERNEL_TAG: ${{ inputs.KERNEL_TAG }}
-        KERNEL_NAME: ${{ inputs.KERNEL_NAME }}
-        BUILD_TIME: ${{ inputs.BUILD_TIME }}
         ZRAM: ${{ inputs.ZRAM }}
-        enable_patch: ${{ inputs.enable_patch }}
-        enable_6_18_patch: ${{ inputs.enable_6_18_patch }}
-        enable_6_18_btf_patch: ${{ inputs.enable_6_18_btf_patch }}
-        enable_6_12_btf_patch: ${{ inputs.enable_6_12_btf_patch }}
-        xiaomi_backport: ${{ inputs.xiaomi_backport }}
-        enable_wifi_bluetooth_fix: ${{ inputs.enable_wifi_bluetooth_fix }}
-        enable_oneplus: ${{ inputs.enable_oneplus }}
-        enable_Unicode_bypass_Fix: ${{ inputs.enable_Unicode_bypass_Fix }}
-        sukisu_tag: ${{ inputs.sukisu_tag }}
         enable_susfs: ${{ inputs.enable_susfs }}
         sus_enable: ${{ inputs.sus_enable }}
