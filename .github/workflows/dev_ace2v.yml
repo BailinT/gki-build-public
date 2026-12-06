@@ -107,6 +107,19 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+    - name: 打码（引擎仓名）
+      shell: bash
+      env:
+        ER: ${{ secrets.ENGINE_REPO }}
+      run: 'set -e
+
+        [ -n "$ER" ] || { echo "::error::ENGINE_REPO secret 未配置"; exit 1; }
+
+        printf "::add-mask::%s\n" "$ER"
+
+        for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -114,6 +127,17 @@ jobs:
         ssh-key: ${{ secrets.ENGINE_KEY }}
         path: .engine
         persist-credentials: false
+    - name: 打码（引擎提交）
+      shell: bash
+      run: 'set -e
+
+        SHA=$(git -C .engine rev-parse HEAD)
+
+        printf "::add-mask::%s\n" "$SHA"
+
+        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+
+        echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.110_mtk6983
       uses: ./.engine/actions/fastbuild_5.10.110_mtk6983
       with:
@@ -143,6 +167,19 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+    - name: 打码（引擎仓名）
+      shell: bash
+      env:
+        ER: ${{ secrets.ENGINE_REPO }}
+      run: 'set -e
+
+        [ -n "$ER" ] || { echo "::error::ENGINE_REPO secret 未配置"; exit 1; }
+
+        printf "::add-mask::%s\n" "$ER"
+
+        for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -150,6 +187,17 @@ jobs:
         ssh-key: ${{ secrets.ENGINE_KEY }}
         path: .engine
         persist-credentials: false
+    - name: 打码（引擎提交）
+      shell: bash
+      run: 'set -e
+
+        SHA=$(git -C .engine rev-parse HEAD)
+
+        printf "::add-mask::%s\n" "$SHA"
+
+        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+
+        echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.149_mtk6983
       uses: ./.engine/actions/fastbuild_5.10.149_mtk6983
       with:
@@ -179,6 +227,19 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+    - name: 打码（引擎仓名）
+      shell: bash
+      env:
+        ER: ${{ secrets.ENGINE_REPO }}
+      run: 'set -e
+
+        [ -n "$ER" ] || { echo "::error::ENGINE_REPO secret 未配置"; exit 1; }
+
+        printf "::add-mask::%s\n" "$ER"
+
+        for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -186,6 +247,17 @@ jobs:
         ssh-key: ${{ secrets.ENGINE_KEY }}
         path: .engine
         persist-credentials: false
+    - name: 打码（引擎提交）
+      shell: bash
+      run: 'set -e
+
+        SHA=$(git -C .engine rev-parse HEAD)
+
+        printf "::add-mask::%s\n" "$SHA"
+
+        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+
+        echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.168_mtk6983
       uses: ./.engine/actions/fastbuild_5.10.168_mtk6983
       with:
@@ -215,6 +287,19 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+    - name: 打码（引擎仓名）
+      shell: bash
+      env:
+        ER: ${{ secrets.ENGINE_REPO }}
+      run: 'set -e
+
+        [ -n "$ER" ] || { echo "::error::ENGINE_REPO secret 未配置"; exit 1; }
+
+        printf "::add-mask::%s\n" "$ER"
+
+        for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -222,6 +307,17 @@ jobs:
         ssh-key: ${{ secrets.ENGINE_KEY }}
         path: .engine
         persist-credentials: false
+    - name: 打码（引擎提交）
+      shell: bash
+      run: 'set -e
+
+        SHA=$(git -C .engine rev-parse HEAD)
+
+        printf "::add-mask::%s\n" "$SHA"
+
+        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+
+        echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.226_mtk6983
       uses: ./.engine/actions/fastbuild_5.10.226_mtk6983
       with:
@@ -251,6 +347,19 @@ jobs:
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
+    - name: 打码（引擎仓名）
+      shell: bash
+      env:
+        ER: ${{ secrets.ENGINE_REPO }}
+      run: 'set -e
+
+        [ -n "$ER" ] || { echo "::error::ENGINE_REPO secret 未配置"; exit 1; }
+
+        printf "::add-mask::%s\n" "$ER"
+
+        for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
+
+        echo "engine repo masked"'
     - name: 检出引擎仓（私有）
       uses: actions/checkout@v4
       with:
@@ -258,6 +367,17 @@ jobs:
         ssh-key: ${{ secrets.ENGINE_KEY }}
         path: .engine
         persist-credentials: false
+    - name: 打码（引擎提交）
+      shell: bash
+      run: 'set -e
+
+        SHA=$(git -C .engine rev-parse HEAD)
+
+        printf "::add-mask::%s\n" "$SHA"
+
+        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+
+        echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.236_mtk6983
       uses: ./.engine/actions/fastbuild_5.10.236_mtk6983
       with:
