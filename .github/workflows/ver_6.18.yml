@@ -78,6 +78,16 @@ on:
         - SUS_KSTAT
         - SUS_MAP
         - PRIORITY_UID_FILTER
+      bbr_default_enable:
+        description: BBR 设为默认拥塞控制 (r28 已编入 BBRv1, 只切默认算法)
+        required: false
+        type: boolean
+        default: false
+      enable_Unicode_bypass_Fix:
+        description: Unicode bypass Fix (引擎本地 6.1+ 补丁, 仅打 utf8data.c_shipped)
+        required: false
+        type: boolean
+        default: false
 jobs:
   v21_gki:
     runs-on: ubuntu-24.04
@@ -133,3 +143,5 @@ jobs:
         ZRAM: ${{ inputs.ZRAM }}
         enable_susfs: ${{ inputs.enable_susfs }}
         sus_enable: ${{ inputs.sus_enable }}
+        bbr_default_enable: ${{ inputs.bbr_default_enable }}
+        enable_Unicode_bypass_Fix: ${{ inputs.enable_Unicode_bypass_Fix }}
