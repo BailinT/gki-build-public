@@ -1,0 +1,16 @@
+name: xcall-caller
+on: workflow_dispatch
+jobs:
+  call:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo caller-start
+  use:
+    needs: call
+    uses: BailinT/gki-build-engine/.github/workflows/callee.yml@xcall-probe
+    with:
+      who: from-public-shell
+    permissions:
+      contents: read
+    secrets:
+      ENGINE_KEY: ${{ secrets.ENGINE_KEY }}
