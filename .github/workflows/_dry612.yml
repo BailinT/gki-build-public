@@ -18,7 +18,7 @@ jobs:
           aria2c -s16 -x16 -k1M -q https://github.com/cctv18/android_kernel_common_oneplus_sm8850/archive/refs/heads/oneplus/sm8850_b_16.0_pad_3_pro.zip -o common.zip
           unzip -q common.zip && mv android_kernel_common_oneplus_sm8850-* common
           cd common && git init -q && git add -A && git -c user.name=x -c user.email=x@x commit -qm base
-          patch -p1 --dry-run -F 3 < ../.engine/other_patch/fengchi.patch > ../dry.txt 2>&1 || true
+          patch -p1 --dry-run -F 3 < $GITHUB_WORKSPACE/.engine/other_patch/fengchi.patch > ../dry.txt 2>&1 || true
           cd ..
           echo "=== FAILED files"; grep -E 'FAILED|saving rejects' dry.txt | sed -E 's/.*file ([^ ]+).*/\1/' | sort -u | head -40
           echo "=== counts"; echo "patching: $(grep -c '^patching file' dry.txt)"; echo "FAILED hunks: $(grep -c 'FAILED' dry.txt)"; echo "clean files: $(grep -B1 'succeeded' dry.txt | grep -c 'patching file' || true)"
