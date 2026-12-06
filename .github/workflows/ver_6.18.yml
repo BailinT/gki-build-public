@@ -10,10 +10,6 @@ on:
         required: false
         type: boolean
         default: false
-      ci_VERSION:
-        description: 谷歌 CI 分支（CI_BUILD_ID 留空时必填）
-        required: false
-        default: ''
       CI_BUILD_ID:
         description: 谷歌 CI build ID（如 16372235；填写时优先，留空使用 ci_VERSION）
         type: string
@@ -50,14 +46,6 @@ on:
         - ksu
         - none
         default: BakaSU
-      sukisu_version:
-        description: KSU 分支/标签/提交（留空自动；SukiSU 用 builtin；FinaSU 用 master；Next 用 dev-susfs；ksu+SUSFS 可匹配兼容提交；none 忽略）
-        required: false
-        default: ''
-      ksu_version_override:
-        description: 锁定 KSU 数字版本号（留空按所选源码的上游规则计算；SukiSU Nova/Ultra 自动识别，内核与产物同步）
-        required: false
-        default: ''
       kpm_enable:
         description: KPM 模式（builtin 需所选源码内置支持；kpn 为独立实现；false 关闭）
         required: true
@@ -67,71 +55,11 @@ on:
         - 'false'
         - builtin
         - kpn
-      KERNEL_TAG:
-        description: 精确锁定 ACK tag（如 android17-6.18-2026-06_r28；留空=用分支头）
-        type: string
-        required: false
-        default: ''
-      KERNEL_NAME:
-        type: string
-        description: 内核后缀（默认 -1 保留原生后缀，留空生成随机后缀，填写其他文字可自定义）
-        required: false
-        default: '-1'
-      BUILD_TIME:
-        type: string
-        description: 自定义构建时间 (输入F使用当前UTC时间，输入-1关闭)
-        required: false
-        default: Sun Jun 15 14:56:02 UTC 2025
       ZRAM:
         type: boolean
         description: 是否启用添加更多的ZRAM算法？
         required: true
         default: false
-      enable_patch:
-        description: 是否启用6.6.30补丁
-        required: false
-        default: false
-        type: boolean
-      enable_6_18_patch:
-        description: 修补 6.18 支持（GKI 模块签名兼容补丁）
-        type: boolean
-        required: false
-        default: false
-      enable_6_18_btf_patch:
-        description: 修复 6.18 BTF 兼容性问题
-        type: boolean
-        required: false
-        default: false
-      enable_6_12_btf_patch:
-        description: 修复 6.12 BTF 兼容性问题
-        type: boolean
-        required: false
-        default: false
-      xiaomi_backport:
-        description: 启用小米系 6.6 回移补丁（erofs fsoffset + f2fs fault_report，红米请勿启用）
-        required: false
-        default: false
-        type: boolean
-      enable_wifi_bluetooth_fix:
-        description: 是否启用 6.6 WiFi/蓝牙兼容性修复（三星 + 小米）
-        required: false
-        default: false
-        type: boolean
-      enable_oneplus:
-        description: 是否启用一加开机补丁
-        required: false
-        default: false
-        type: boolean
-      enable_Unicode_bypass_Fix:
-        description: 零宽字符漏洞的修复补丁
-        required: false
-        default: false
-        type: boolean
-      sukisu_tag:
-        description: 版本后缀（SukiSU 显示为 @分支-后缀，BakaSU 显示为 @后缀，留空不追加）
-        type: string
-        required: false
-        default: ''
       enable_susfs:
         description: 是否移植 SUSFS（none 模式自动跳过；默认关 = 免费档，付费档手动勾 true）
         required: false
