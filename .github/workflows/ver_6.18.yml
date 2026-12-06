@@ -1,0 +1,198 @@
+name: ver_6.18（公开壳）
+permissions:
+  contents: read
+  actions: write
+on:
+  workflow_dispatch:
+    inputs:
+      enable_hwid:
+        description: 启用 HWID 白名单校验（勾选=校验版，不勾=通用版）
+        required: false
+        type: boolean
+        default: false
+      ci_VERSION:
+        description: 谷歌 CI 分支（CI_BUILD_ID 留空时必填）
+        required: false
+        default: ''
+      CI_BUILD_ID:
+        description: 谷歌 CI build ID（如 16372235；填写时优先，留空使用 ci_VERSION）
+        type: string
+        required: false
+        default: ''
+      use_ci_build_number:
+        description: 将 CI_BUILD_ID 作为编译时的 BUILD_NUMBER（仅按 ID 构建时生效）
+        type: boolean
+        required: false
+        default: false
+      ANDROID_VERSION:
+        description: 内核安卓版本
+        required: true
+        default: android14
+      KERNEL_VERSION:
+        description: 内核版本
+        required: true
+        default: '6.1'
+      page_size:
+        description: ARM64 内核页大小
+        type: choice
+        default: 4k
+        options:
+        - 4k
+        - 16k
+      ksu_variant:
+        description: KernelSU 变体（SukiSU=Nova/旧版 Ultra，FinaSU，ksunext=Next，ksu=官方，none=不集成）
+        type: choice
+        options:
+        - SukiSU
+        - BakaSU
+        - FinaSU
+        - ksunext
+        - ksu
+        - none
+        default: BakaSU
+      sukisu_version:
+        description: KSU 分支/标签/提交（留空自动；SukiSU 用 builtin；FinaSU 用 master；Next 用 dev-susfs；ksu+SUSFS 可匹配兼容提交；none 忽略）
+        required: false
+        default: ''
+      ksu_version_override:
+        description: 锁定 KSU 数字版本号（留空按所选源码的上游规则计算；SukiSU Nova/Ultra 自动识别，内核与产物同步）
+        required: false
+        default: ''
+      kpm_enable:
+        description: KPM 模式（builtin 需所选源码内置支持；kpn 为独立实现；false 关闭）
+        required: true
+        type: choice
+        default: 'false'
+        options:
+        - 'false'
+        - builtin
+        - kpn
+      KERNEL_TAG:
+        description: 精确锁定 ACK tag（如 android17-6.18-2026-06_r28；留空=用分支头）
+        type: string
+        required: false
+        default: ''
+      KERNEL_NAME:
+        type: string
+        description: 内核后缀（默认 -1 保留原生后缀，留空生成随机后缀，填写其他文字可自定义）
+        required: false
+        default: '-1'
+      BUILD_TIME:
+        type: string
+        description: 自定义构建时间 (输入F使用当前UTC时间，输入-1关闭)
+        required: false
+        default: Sun Jun 15 14:56:02 UTC 2025
+      ZRAM:
+        type: boolean
+        description: 是否启用添加更多的ZRAM算法？
+        required: true
+        default: false
+      enable_patch:
+        description: 是否启用6.6.30补丁
+        required: false
+        default: false
+        type: boolean
+      enable_6_18_patch:
+        description: 修补 6.18 支持（GKI 模块签名兼容补丁）
+        type: boolean
+        required: false
+        default: false
+      enable_6_18_btf_patch:
+        description: 修复 6.18 BTF 兼容性问题
+        type: boolean
+        required: false
+        default: false
+      enable_6_12_btf_patch:
+        description: 修复 6.12 BTF 兼容性问题
+        type: boolean
+        required: false
+        default: false
+      xiaomi_backport:
+        description: 启用小米系 6.6 回移补丁（erofs fsoffset + f2fs fault_report，红米请勿启用）
+        required: false
+        default: false
+        type: boolean
+      enable_wifi_bluetooth_fix:
+        description: 是否启用 6.6 WiFi/蓝牙兼容性修复（三星 + 小米）
+        required: false
+        default: false
+        type: boolean
+      enable_oneplus:
+        description: 是否启用一加开机补丁
+        required: false
+        default: false
+        type: boolean
+      enable_Unicode_bypass_Fix:
+        description: 零宽字符漏洞的修复补丁
+        required: false
+        default: false
+        type: boolean
+      sukisu_tag:
+        description: 版本后缀（SukiSU 显示为 @分支-后缀，BakaSU 显示为 @后缀，留空不追加）
+        type: string
+        required: false
+        default: ''
+      enable_susfs:
+        description: 是否移植 SUSFS（none 模式自动跳过；默认关 = 免费档，付费档手动勾 true）
+        required: false
+        default: false
+        type: boolean
+      sus_enable:
+        type: choice
+        description: SUSFS 额外单功能测试 (none=按仓库 susfs_features.txt; 其它=只多开这一个, 用于真机逐个排查)
+        required: true
+        default: features_file
+        options:
+        - features_file
+        - HIDE_KSU_SUSFS_SYMBOLS
+        - SPOOF_UNAME
+        - SPOOF_CMDLINE_OR_BOOTCONFIG
+        - SUS_KSTAT
+        - SUS_MAP
+        - PRIORITY_UID_FILTER
+jobs:
+  v21_gki:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+    - name: 检出引擎仓（私有）
+      uses: actions/checkout@v4
+      with:
+        repository: ${{ secrets.ENGINE_REPO }}
+        ssh-key: ${{ secrets.ENGINE_KEY }}
+        path: .engine
+        persist-credentials: false
+    - name: 构建 fastbuild_6.18.21_gki
+      uses: ./.engine/actions/fastbuild_6.18.21_gki
+      with:
+        enable_hwid: ${{ inputs.enable_hwid }}
+        ci_VERSION: ${{ inputs.ci_VERSION }}
+        CI_BUILD_ID: ${{ inputs.CI_BUILD_ID }}
+        use_ci_build_number: ${{ inputs.use_ci_build_number }}
+        ANDROID_VERSION: ${{ inputs.ANDROID_VERSION }}
+        KERNEL_VERSION: ${{ inputs.KERNEL_VERSION }}
+        page_size: ${{ inputs.page_size }}
+        ksu_variant: ${{ inputs.ksu_variant }}
+        sukisu_version: ${{ inputs.sukisu_version }}
+        ksu_version_override: ${{ inputs.ksu_version_override }}
+        kpm_enable: ${{ inputs.kpm_enable }}
+        KERNEL_TAG: ${{ inputs.KERNEL_TAG }}
+        KERNEL_NAME: ${{ inputs.KERNEL_NAME }}
+        BUILD_TIME: ${{ inputs.BUILD_TIME }}
+        ZRAM: ${{ inputs.ZRAM }}
+        enable_patch: ${{ inputs.enable_patch }}
+        enable_6_18_patch: ${{ inputs.enable_6_18_patch }}
+        enable_6_18_btf_patch: ${{ inputs.enable_6_18_btf_patch }}
+        enable_6_12_btf_patch: ${{ inputs.enable_6_12_btf_patch }}
+        xiaomi_backport: ${{ inputs.xiaomi_backport }}
+        enable_wifi_bluetooth_fix: ${{ inputs.enable_wifi_bluetooth_fix }}
+        enable_oneplus: ${{ inputs.enable_oneplus }}
+        enable_Unicode_bypass_Fix: ${{ inputs.enable_Unicode_bypass_Fix }}
+        sukisu_tag: ${{ inputs.sukisu_tag }}
+        enable_susfs: ${{ inputs.enable_susfs }}
+        sus_enable: ${{ inputs.sus_enable }}
