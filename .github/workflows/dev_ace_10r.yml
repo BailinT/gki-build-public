@@ -135,7 +135,7 @@ jobs:
 
         printf "::add-mask::%s\n" "$SHA"
 
-        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+        for n in $(seq 7 40); do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
 
         echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.66
@@ -195,7 +195,7 @@ jobs:
 
         printf "::add-mask::%s\n" "$SHA"
 
-        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+        for n in $(seq 7 40); do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
 
         echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.110
@@ -255,7 +255,7 @@ jobs:
 
         printf "::add-mask::%s\n" "$SHA"
 
-        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+        for n in $(seq 7 40); do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
 
         echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.149
@@ -315,7 +315,7 @@ jobs:
 
         printf "::add-mask::%s\n" "$SHA"
 
-        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+        for n in $(seq 7 40); do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
 
         echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.168
@@ -375,7 +375,7 @@ jobs:
 
         printf "::add-mask::%s\n" "$SHA"
 
-        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+        for n in $(seq 7 40); do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
 
         echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.209_mtk
@@ -435,7 +435,7 @@ jobs:
 
         printf "::add-mask::%s\n" "$SHA"
 
-        for n in 7 8 9 10 12; do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
+        for n in $(seq 7 40); do printf "::add-mask::%s\n" "${SHA:0:$n}"; done
 
         echo "engine commit masked"'
     - name: 构建 fastbuild_5.10.236_mtk
