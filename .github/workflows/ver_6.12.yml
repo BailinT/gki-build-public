@@ -152,6 +152,7 @@ jobs:
     - name: 构建 fastbuild_6.12.23
       uses: ./.engine/actions/fastbuild_6.12.23
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
