@@ -76,6 +76,11 @@ on:
         required: false
         type: boolean
         default: false
+      hmbird_patch:
+        description: 'fengchi patch variant (diag only, empty=official)'
+        required: false
+        type: string
+        default: ''
       baseband_guard:
         description: 基带保护
         required: false
@@ -152,6 +157,7 @@ jobs:
     - name: 构建 fastbuild_6.12.23
       uses: ./.engine/actions/fastbuild_6.12.23
       with:
+        hmbird_patch: ${{ inputs.hmbird_patch }}
         hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
