@@ -152,6 +152,7 @@ jobs:
     - name: 构建 fastbuild_6.12.23
       uses: ./.engine/actions/fastbuild_6.12.23
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -218,6 +219,7 @@ jobs:
     - name: 构建 fastbuild_6.12.23_gki
       uses: ./.engine/actions/fastbuild_6.12.23_gki
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -284,6 +286,7 @@ jobs:
     - name: 构建 fastbuild_6.12.23_mtk
       uses: ./.engine/actions/fastbuild_6.12.23_mtk
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -350,6 +353,7 @@ jobs:
     - name: 构建 fastbuild_6.12.38
       uses: ./.engine/actions/fastbuild_6.12.38
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -483,6 +487,7 @@ jobs:
     - name: 构建 fastbuild_6.12.58_mtk
       uses: ./.engine/actions/fastbuild_6.12.58_mtk
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -549,6 +554,7 @@ jobs:
     - name: 构建 fastbuild_6.12.69_mtk
       uses: ./.engine/actions/fastbuild_6.12.69_mtk
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -615,6 +621,7 @@ jobs:
     - name: 构建 fastbuild_6.12.69_gki
       uses: ./.engine/actions/fastbuild_6.12.69_gki
       with:
+        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
