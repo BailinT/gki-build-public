@@ -71,16 +71,6 @@ on:
         required: false
         type: boolean
         default: false
-      hmbird_enable:
-        description: 风驰 (HMBird) 6.12 移植版 (目前仅 6.12.58; 真机待验)
-        required: false
-        type: boolean
-        default: false
-      hmbird_patch:
-        description: 'fengchi patch variant (diag only, empty=official)'
-        required: false
-        type: string
-        default: ''
       baseband_guard:
         description: 基带保护
         required: false
@@ -157,8 +147,6 @@ jobs:
     - name: 构建 fastbuild_6.12.23
       uses: ./.engine/actions/fastbuild_6.12.23
       with:
-        hmbird_patch: ${{ inputs.hmbird_patch }}
-        hmbird_enable: ${{ inputs.hmbird_enable }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -439,7 +427,6 @@ jobs:
         ccache_debug: ${{ inputs.ccache_debug }}
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
-        hmbird_enable: ${{ inputs.hmbird_enable }}
   v58_mtk:
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '58_mtk' }}
     runs-on: ubuntu-24.04
