@@ -284,6 +284,7 @@ jobs:
     - name: 构建 fastbuild_5.15.167
       uses: ./.engine/actions/fastbuild_5.15.167
       with:
+        use_manifest: ${{ inputs.use_manifest }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -484,6 +485,7 @@ jobs:
     - name: 构建 fastbuild_5.15.167_oneplus11
       uses: ./.engine/actions/fastbuild_5.15.167_oneplus11
       with:
+        use_manifest: ${{ inputs.use_manifest }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
@@ -550,6 +552,7 @@ jobs:
     - name: 构建 fastbuild_5.15.167_ace3
       uses: ./.engine/actions/fastbuild_5.15.167_ace3
       with:
+        use_manifest: ${{ inputs.use_manifest }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}

@@ -416,6 +416,7 @@ jobs:
     - name: 构建 fastbuild_5.10.226_sm8450
       uses: ./.engine/actions/fastbuild_5.10.226_sm8450
       with:
+        use_manifest: ${{ inputs.use_manifest }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
