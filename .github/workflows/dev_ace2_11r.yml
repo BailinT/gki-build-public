@@ -5,6 +5,11 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      use_manifest:
+        description: '源码用 repo manifest 全仓同步 (完整, 慢)'
+        required: false
+        type: boolean
+        default: false
       only_sub_level:
         description: 只构建指定子版本(留空=全部)
         required: false
@@ -609,6 +614,7 @@ jobs:
     - name: 构建 fastbuild_5.10.236
       uses: ./.engine/actions/fastbuild_5.10.236
       with:
+        use_manifest: ${{ inputs.use_manifest }}
         enable_hwid: ${{ inputs.enable_hwid }}
         ksu_type: ${{ inputs.ksu_type }}
         susfs_enable: ${{ inputs.susfs_enable }}
