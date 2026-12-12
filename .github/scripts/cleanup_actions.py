@@ -62,7 +62,7 @@ def main():
             if int(rid) in keep:
                 continue
             run = request(root + '/actions/runs/' + str(int(rid)), token)
-            if run is None or run.get('status') != 'completed' or not old(run, cutoff):
+            if run is None or run.get('status') != 'completed' or not old(run, acutoff):
                 continue
         if not dry:
             request(root + '/actions/artifacts/' + str(int(art['id'])), token, 'DELETE')

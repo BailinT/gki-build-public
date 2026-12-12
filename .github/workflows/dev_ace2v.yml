@@ -102,7 +102,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     permissions:
-      contents: write
+      contents: read
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -121,9 +121,7 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        printf "::add-mask::%s
-
-        " "$ENGINE_UPLOAD_TOKEN"
+        if [ -n "${ENGINE_UPLOAD_TOKEN:-}" ]; then printf "::add-mask::%s\n" "$ENGINE_UPLOAD_TOKEN"; fi
 
         echo "engine repo masked"'
     - name: 检出引擎仓（私有）
@@ -168,7 +166,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     permissions:
-      contents: write
+      contents: read
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -187,9 +185,7 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        printf "::add-mask::%s
-
-        " "$ENGINE_UPLOAD_TOKEN"
+        if [ -n "${ENGINE_UPLOAD_TOKEN:-}" ]; then printf "::add-mask::%s\n" "$ENGINE_UPLOAD_TOKEN"; fi
 
         echo "engine repo masked"'
     - name: 检出引擎仓（私有）
@@ -234,7 +230,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     permissions:
-      contents: write
+      contents: read
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -253,9 +249,7 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        printf "::add-mask::%s
-
-        " "$ENGINE_UPLOAD_TOKEN"
+        if [ -n "${ENGINE_UPLOAD_TOKEN:-}" ]; then printf "::add-mask::%s\n" "$ENGINE_UPLOAD_TOKEN"; fi
 
         echo "engine repo masked"'
     - name: 检出引擎仓（私有）
@@ -300,7 +294,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     permissions:
-      contents: write
+      contents: read
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -319,9 +313,7 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        printf "::add-mask::%s
-
-        " "$ENGINE_UPLOAD_TOKEN"
+        if [ -n "${ENGINE_UPLOAD_TOKEN:-}" ]; then printf "::add-mask::%s\n" "$ENGINE_UPLOAD_TOKEN"; fi
 
         echo "engine repo masked"'
     - name: 检出引擎仓（私有）
@@ -366,7 +358,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     permissions:
-      contents: write
+      contents: read
       actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -385,9 +377,7 @@ jobs:
 
         for part in $(echo "$ER" | tr "/" " \n"); do printf "::add-mask::%s\n" "$part"; done
 
-        printf "::add-mask::%s
-
-        " "$ENGINE_UPLOAD_TOKEN"
+        if [ -n "${ENGINE_UPLOAD_TOKEN:-}" ]; then printf "::add-mask::%s\n" "$ENGINE_UPLOAD_TOKEN"; fi
 
         echo "engine repo masked"'
     - name: 检出引擎仓（私有）
