@@ -51,6 +51,11 @@ on:
         required: false
         type: string
         default: ''
+      lto_none:
+        description: 实验：6.18 Kleaf 构建关闭 LTO（--lto=none，默认 false 保持现状）
+        required: false
+        type: boolean
+        default: false
       kpm_enable:
         description: KPM 模式（builtin 需所选源码内置支持；kpn 为独立实现；false 关闭）
         required: true
@@ -159,6 +164,7 @@ jobs:
         page_size: ${{ inputs.page_size }}
         ksu_variant: ${{ inputs.ksu_variant }}
         sukisu_version: ${{ inputs.sukisu_version }}
+        lto_none: ${{ inputs.lto_none }}
         kpm_enable: ${{ inputs.kpm_enable }}
         ZRAM: ${{ inputs.ZRAM }}
         enable_susfs: ${{ inputs.enable_susfs }}
