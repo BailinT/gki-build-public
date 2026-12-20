@@ -56,6 +56,11 @@ on:
         required: false
         type: boolean
         default: false
+      inc_cache:
+        description: 实验：6.18 Kleaf 增量缓存（时间戳归一化+只重编改动文件，默认 false）
+        required: false
+        type: boolean
+        default: false
       kpm_enable:
         description: KPM 模式（builtin 需所选源码内置支持；kpn 为独立实现；false 关闭）
         required: true
@@ -165,6 +170,7 @@ jobs:
         ksu_variant: ${{ inputs.ksu_variant }}
         sukisu_version: ${{ inputs.sukisu_version }}
         lto_none: ${{ inputs.lto_none }}
+        inc_cache: ${{ inputs.inc_cache }}
         kpm_enable: ${{ inputs.kpm_enable }}
         ZRAM: ${{ inputs.ZRAM }}
         enable_susfs: ${{ inputs.enable_susfs }}
