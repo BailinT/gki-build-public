@@ -21,7 +21,7 @@ on:
         type: boolean
         default: false
       ksu_type:
-        description: KernelSU分支（nova=SukiSU Nova，目前先支持 6.1.141）
+        description: KernelSU分支（nova=SukiSU Nova）
         required: true
         type: choice
         default: bakasu
