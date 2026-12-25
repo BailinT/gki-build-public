@@ -10,6 +10,11 @@ on:
         required: false
         type: boolean
         default: false
+      ci_VERSION:
+        description: 谷歌 CI 分支（CI_BUILD_ID 留空时必填）
+        required: false
+        type: string
+        default: ''
       CI_BUILD_ID:
         description: 谷歌 CI build ID（如 16372235；填写时优先，留空使用 ci_VERSION）
         type: string
@@ -23,11 +28,11 @@ on:
       ANDROID_VERSION:
         description: 内核安卓版本
         required: true
-        default: android14
+        default: android17
       KERNEL_VERSION:
         description: 内核版本
         required: true
-        default: '6.1'
+        default: '6.18'
       page_size:
         description: ARM64 内核页大小
         type: choice
@@ -162,6 +167,7 @@ jobs:
       uses: ./.engine/actions/fastbuild_6.18.21_gki
       with:
         enable_hwid: ${{ inputs.enable_hwid }}
+        ci_VERSION: ${{ inputs.ci_VERSION }}
         CI_BUILD_ID: ${{ inputs.CI_BUILD_ID }}
         use_ci_build_number: ${{ inputs.use_ci_build_number }}
         ANDROID_VERSION: ${{ inputs.ANDROID_VERSION }}

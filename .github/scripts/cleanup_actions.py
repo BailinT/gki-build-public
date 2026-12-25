@@ -26,6 +26,8 @@ def items(root, key, token):
     page = 1
     while True:
         data = request(root + '?per_page=100&page=' + str(page), token)
+        if not data or key not in data:
+            return
         rows = data[key]
         yield from rows
         if len(rows) < 100:
@@ -54,7 +56,7 @@ def main():
     root = '/repos/' + repo
     counts = {'artifacts': 0, 'runs': 0, 'dry_run': dry, 'days': days, 'artifact_hours': ahours}
 
-    for art in items(root + '/actions/artifacts', 'artifacts', token):
+    for art in list(items(root + '/actions/artifacts', 'artifacts', token)):
         if not old(art, acutoff):
             continue
         rid = (art.get('workflow_run') or {}).get('id')
@@ -68,7 +70,7 @@ def main():
             request(root + '/actions/artifacts/' + str(int(art['id'])), token, 'DELETE')
         counts['artifacts'] += 1
 
-    for run in items(root + '/actions/runs', 'workflow_runs', token):
+    for run in list(items(root + '/actions/runs', 'workflow_runs', token)):
         if int(run['id']) in keep or run.get('status') != 'completed' or not old(run, cutoff):
             continue
         full = request(root + '/actions/runs/' + str(run['id']), token)
