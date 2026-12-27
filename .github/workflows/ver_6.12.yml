@@ -98,7 +98,25 @@ on:
         type: boolean
         default: false
 jobs:
+  validate_sub_level:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+    - name: 校验 only_sub_level
+      shell: bash
+      env:
+        ONLY_SUB_LEVEL: ${{ inputs.only_sub_level }}
+      run: |
+        set -euo pipefail
+        case "$ONLY_SUB_LEVEL" in
+          ''|23|23_gki|23_mtk|38|58|58_mtk|69_gki) ;;
+          *) echo "::error::非法或已隐藏的 only_sub_level: $ONLY_SUB_LEVEL"; exit 1 ;;
+        esac
+        echo "only_sub_level 校验通过: ${ONLY_SUB_LEVEL:-<全部>}"
   v23:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '23' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -163,6 +181,7 @@ jobs:
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
   v23_gki:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '23_gki' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -227,6 +246,7 @@ jobs:
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
   v23_mtk:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '23_mtk' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -291,6 +311,7 @@ jobs:
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
   v38:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '38' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -355,6 +376,7 @@ jobs:
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
   v58:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '58' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -419,6 +441,7 @@ jobs:
         kernel_suffix: ${{ inputs.kernel_suffix }}
         auto_release: ${{ inputs.auto_release }}
   v58_mtk:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '58_mtk' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -548,6 +571,7 @@ jobs:
   #       kernel_suffix: ${{ inputs.kernel_suffix }}
   #       auto_release: ${{ inputs.auto_release }}
   v69_gki:
+    needs: validate_sub_level
     if: ${{ inputs.only_sub_level == '' || inputs.only_sub_level == '69_gki' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
